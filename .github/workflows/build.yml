@@ -11,7 +11,8 @@ jobs:
           java-version: '17'
       - name: Unzip & Build Debug APK
         run: |
-          unzip -q otaku-game-hub.zip -d project
+          ZIP_FILE=$(ls -t otaku-game-hub*.zip | head -n 1)
+          unzip -q "$ZIP_FILE" -d project
           cd project
           if [ ! -f "gradlew" ]; then
             cd "$(find . -maxdepth 2 -name "gradlew" -exec dirname {} \; | head -n 1)"
